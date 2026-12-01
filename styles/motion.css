@@ -76,11 +76,14 @@ html.has-cursor * { cursor: none !important; }      /* hide the normal arrow, la
   font-family: "DM Mono", monospace; font-size: 15px; line-height: 1; white-space: nowrap;
   color: #3b3a2e;                                   /* ✏️ his colour */
   opacity: 0; transition: opacity .3s ease;
+  /* cream halo so he still shows up on dark images + videos */
+  text-shadow: 0 0 2px #fff9f7, 0 0 4px #fff9f7, 0 0 6px #fff9f7;
 }
 .buddy.is-on { opacity: 1; }
 .buddy.is-awake { animation: buddy-bop .32s ease-in-out infinite alternate; }
 @keyframes buddy-bop { to { margin-top: -4px; } }
 .buddy-puff {
+  text-shadow: 0 0 3px #fff9f7, 0 0 5px #fff9f7;
   position: fixed; z-index: 9996; pointer-events: none; line-height: 1;
   font-family: "DM Mono", monospace;
   animation: buddy-float 1.6s ease-out forwards;
