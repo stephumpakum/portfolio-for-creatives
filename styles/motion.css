@@ -1,0 +1,31 @@
+/* =====================================================================
+   MOTION — the "ease" styles (used with assets/js/smooth.js)
+   Linked on every page. You won't need to touch this.
+   ===================================================================== */
+
+/* Libre Caslon Display: the serif for your name and project titles */
+@import url("https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&display=swap");
+
+/* Eased scroll (Lenis) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Fade-up: starts a little low and see-through, eases into place */
+.fade-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fade-up.is-in { opacity: 1; transform: none; }
+
+/* The Caslon look: one weight only, so a hair-thin outline makes it a touch heavier */
+.serif {
+  font-family: "Libre Caslon Display", Georgia, serif;
+  font-weight: 400;
+  -webkit-text-stroke: 0.018em currentColor;   /* ✏️ 0 = lighter, 0.03em = heavier */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up { opacity: 1; transform: none; transition: none; }
+}

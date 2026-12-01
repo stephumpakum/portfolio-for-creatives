@@ -27,6 +27,7 @@
     <link rel="icon" href="/assets/favicon/favicon-32x32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=DM+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="/styles/motion.css" />
     <style>
       :root { --ink: #0c0a24; --paper: #fdfdfd; --pink: #0c0a24; --grey: #8a8899;
               --mono: "DM Mono", ui-monospace, monospace; --edge: clamp(1rem, 2.5vw, 2.25rem); }
@@ -46,11 +47,11 @@
       .crop.bl { bottom: 14px; left: 14px; transform: scaleY(-1); } .crop.br { bottom: 14px; right: 14px; transform: scale(-1); }
       /* masthead */
       .masthead { display: flex; justify-content: space-between; align-items: baseline; }
-      .masthead .name { font-size: 1.5rem; font-weight: 500; letter-spacing: -0.01em; }
+      .masthead .name { font-size: 1.75rem; letter-spacing: 0; }
       a:hover, a:focus-visible { color: var(--pink); }
       /* main */
       .main { flex: 1; display: grid; grid-template-columns: repeat(12, 1fr); gap: 2rem var(--edge); align-content: center; padding: 4rem 0; position: relative; z-index: 1; }
-      .headline { grid-column: 1 / 11; font-size: clamp(3rem, 9vw, 9rem); font-weight: 500; line-height: 0.95; letter-spacing: -0.04em; text-wrap: balance; }
+      .headline { grid-column: 1 / 11; font-size: clamp(3rem, 9vw, 9rem); line-height: 0.95; letter-spacing: -0.01em; text-wrap: balance; }
       .note { grid-column: 1 / 6; }
       .note p:not(.label) { text-transform: none; font-size: 0.8125rem; line-height: 1.45; max-width: 40ch; }
       .go { grid-column: 8 / 13; }
@@ -69,18 +70,18 @@
       <span class="crop bl" aria-hidden="true"></span><span class="crop br" aria-hidden="true"></span>
 
       <header class="masthead">
-        <a href="/" class="name">Stephy Pak</a>
+        <a href="/" class="name serif">Stephy Pak</a>
         <span class="mono label" style="margin:0">Error 404</span>
       </header>
 
       <main class="main">
         <!-- ✏️ The big line. Echoes the "side streets" line in your bio. -->
-        <h1 class="headline">Took a wrong side street<span class="pink">.</span></h1>
+        <h1 class="headline serif">Took a wrong turn<span class="pink">.</span></h1>
 
         <!-- ✏️ The small note -->
         <div class="note mono">
           <p class="label">Page not found</p>
-          <p>This page wandered off, or never existed. Happens to the best of us. Here are a few good places to go instead.</p>
+          <p>Looks like you went down the wrong road. This page wandered off, or never existed. Here are a few good places to go instead.</p>
         </div>
 
         <ul class="go mono">
@@ -92,7 +93,7 @@
       </main>
 
       <footer class="colophon mono">
-        <p>Set in Instrument Sans &amp; DM Mono.<br />Vibe-coded in Vancouver, BC.</p>
+        <p>© 2026 Stephy Pak<br />Set in Libre Caslon &amp; DM Mono. Vibe-coded in Vancouver, BC.</p>
         <p><a href="/">Back home ↩</a></p>
       </footer>
     </div>

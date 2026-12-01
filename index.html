@@ -49,6 +49,8 @@
 
     <!-- Your main styles, so the project list works exactly like index.html -->
     <link rel="stylesheet" href="./styles/style.css" />
+    <!-- Caslon font + eased scroll / fade-up styles, shared with every page -->
+    <link rel="stylesheet" href="./styles/motion.css" />
     <style>
       :root {
         --ink: #0c0a24;
@@ -104,10 +106,10 @@
         gap: 1.5rem var(--edge);
       }
       .mh-name   { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
-      .mh-name a { font-size: 1.5rem; font-weight: 500; letter-spacing: -0.01em; }
+      .mh-name a { font-size: 1.75rem; letter-spacing: 0; }   /* Caslon, via class="serif" */
       .mh-about  { grid-column: 1 / 6; }
-      .mh-about p { max-width: 44ch; }
-      .mh-about p:not(.label) { text-transform: none; font-size: 0.8125rem; line-height: 1.35; }   /* bio in normal case: easier to read */
+      
+      .mh-about p:not(.label) { text-transform: none; font-size: 0.8125rem; line-height: 1.35; letter-spacing: -0.03em; max-width: 42ch; text-wrap: pretty; }   /* 42ch + pretty = a nice rag */   /* bio in normal case: easier to read */
       .mh-contact   { grid-column: 6 / 8; }
       .mh-view      { grid-column: 8 / 10; }
       /* 👁 Floating eye: pinned to the bottom-right corner, follows you as you scroll */
@@ -155,6 +157,69 @@
       .issue { grid-column: 11 / 13; text-align: right; }
 
       /* ---------- 4. WORK ---------- */
+      /* ---------- 4. WORK — LIST VIEW, laid out like a magazine contents page ----------
+         (01)   Booth Fest ................................ [Year]   →
+         Hover a title: the others fade back and a small captioned
+         image follows your mouse. */
+      .contents-head {
+        display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--edge);
+        align-items: center; padding: 0.6rem 0;
+        border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink);
+        scroll-margin-top: 1.5rem;
+      }
+      .contents-head h2 { grid-column: 1 / 8; display: flex; align-items: center; gap: 0.5rem; font-weight: 400; }
+      .contents-head .c-year  { grid-column: 10 / 12; margin: 0; }
+      .contents-head .c-count { grid-column: 12 / 13; text-align: right; }
+      .contents-head .star { overflow: visible; }
+      .contents-head .star path { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
+
+      .contents-row { border-bottom: 1px solid rgba(12, 10, 36, 0.2); }
+      .contents-row a {
+        display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--edge);
+        align-items: baseline;
+        padding: clamp(0.9rem, 1.6vw, 1.4rem) 0;          /* ✏️ space above/below each title */
+        transition: opacity 0.3s;
+      }
+      .contents-row a:hover { opacity: 1; }               /* (overrides the general hover fade) */
+      .c-num   { grid-column: 1 / 2; align-self: start; padding-top: 0.6em; color: var(--grey); }
+      .c-title {
+        grid-column: 2 / 10;
+        font-size: clamp(2.5rem, 6.6vw, 6.25rem);         /* ✏️ size of the project titles */
+        line-height: 0.95; letter-spacing: -0.008em;
+      }
+      .c-yr    { grid-column: 10 / 12; color: var(--grey); }
+      .c-go    { grid-column: 12 / 13; text-align: right; }
+      .c-go span { display: inline-block; transition: transform 0.3s; }
+      .c-thumb { display: none; }
+
+      /* The image that follows the mouse (laptops only) */
+      .cursor-plate { display: none; }
+      @media (hover: hover) and (min-width: 761px) {
+        .contents:hover .contents-row a { opacity: 0.3; }                    /* ✏️ how faded the others get */
+        .contents:hover .contents-row a:hover,
+        .contents .contents-row a:focus-visible { opacity: 1; }
+        .contents-row a:hover .c-go span { transform: translateX(0.35rem); }
+        .cursor-plate {
+          display: block; position: fixed; left: 0; top: 0; z-index: 30;
+          width: clamp(220px, 22vw, 340px);               /* ✏️ size of the hover image */
+          pointer-events: none; opacity: 0; transition: opacity 0.2s;
+        }
+        .cursor-plate.is-on { opacity: 1; }
+        .cursor-plate img, .cursor-plate video { display: block; width: 100%; height: auto; background: #ecebe8; }
+        .cursor-plate figcaption { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.45rem; }
+        .cursor-plate figcaption span:last-child { color: var(--grey); }
+      }
+      @media (max-width: 760px) {
+        .contents-head h2 { grid-column: 1 / 10; }
+        .contents-head .c-year { display: none; }
+        .contents-head .c-count { grid-column: 10 / 13; }
+        .contents-row a { grid-template-columns: 2.25rem 1fr; row-gap: 0.5rem; }
+        .c-num { grid-column: 1; padding-top: 0.45em; }
+        .c-title, .c-yr { grid-column: 2; }
+        .c-go { display: none; }
+        .c-thumb { display: block; grid-column: 2; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-top: 0.5rem; background: #ecebe8; }
+      }
+
       /* LIST VIEW = your homepage list (styles come from style.css). GRID VIEW = the wall below. */
       .work-grid { display: none; padding: 1rem 0 6rem; }
       body.is-grid .main-work-section { display: none; }
@@ -179,10 +244,8 @@
       @media (max-width: 1100px) { .wall { columns: 3; } }
       @media (max-width: 760px)  { .wall { columns: 2; column-gap: 0.75rem; } }
 
-      /* The list already sits inside the page margins here, so drop its own side padding */
-      .sheet .project-index { padding-left: 0; padding-right: 0; }
-      /* Category labels stay clear of the floating eye in the corner */
-      @media (min-width: 761px) { .sheet .project-index-category { margin-right: 5rem; } }
+      /* Year + arrow stay clear of the floating eye in the corner */
+      @media (min-width: 761px) { .contents-head, .contents-row a { padding-right: 5rem; } }
 
       /* ---------- 5. COLOPHON ---------- */
       .colophon {
@@ -240,12 +303,12 @@
       <!-- 2. MASTHEAD ✏️ -->
       <header class="masthead mh">
         <div class="mh-name">
-          <a href="index.html">Stephy Pak</a>
+          <a href="index.html" class="serif">Stephy Pak</a>
         </div>
 
         <div class="mh-about mono">
           <p class="label">About</p>
-          <p>Stephy Pak is a Vancouver-based brand designer working where identity, marketing and experience meet. She builds brands people can step into, from campaign systems and packaging to pop-ups and launches. Final year, Visual Communication, IDEA School of Design.</p>
+          <p>Stephy Pak is a Vancouver-based brand designer working where identity, marketing and experience meet. She builds brands people can step into, from campaign systems and packaging to pop-ups and launches.</p>
         </div>
 
         <div class="mh-contact mono">
@@ -256,6 +319,9 @@
           <a href="play.html">Peek ↗</a></p>
           <p class="label" style="margin-top:0.75rem">Available</p>
           <p>Brand, marketing &amp; creative roles from Spring 2027</p>
+          <!-- ✏️ Awards (links help Google trust the site: E-E-A-T) -->
+          <p class="label" style="margin-top:0.75rem">Recognition</p>
+          <p><a href="https://descan.ca/2025-salazar-student-award-winners/" target="_blank" rel="noopener">Honourable Mention, DesCan Salazar Student Awards 2025 ↗</a></p>
         </div>
 
         <div class="mh-view mono">
@@ -277,65 +343,68 @@
            TITLE, DISCIPLINE, YEAR. -->
       <!-- 4. WORK — the same hover list as your real homepage (index.html) -->
       <main class="main-work-section">
-      <section class="project-index" aria-labelledby="works-heading">
+      <section class="contents-section" aria-labelledby="works-heading">
 
-        <!-- "SELECTED WORK (4)" with the sparkly star.
-             The <svg> is the star drawing — you don't need to edit it.
-             ✏️ Change the (4) if you add or remove projects. -->
-        <h2 class="project-index-heading" id="works-heading">
-          <svg class="star" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-            <path class="star-main" d="M12 3c.7 5 2.5 6.8 7.5 7.5-5 .7-6.8 2.5-7.5 7.5-.7-5-2.5-6.8-7.5-7.5C9.5 9.8 11.3 8 12 3z" />
-            <path class="star-sparkle star-sparkle-1" d="M20 1.5l.45 1.55L22 3.5l-1.55.45L20 5.5l-.45-1.55L18 3.5l1.55-.45z" />
-            <path class="star-sparkle star-sparkle-2" d="M19 16.5l.35 1.15 1.15.35-1.15.35L19 19.5l-.35-1.15L17.5 18l1.15-.35z" />
-          </svg>
-          Selected work <span class="project-index-count">(4)</span>
-        </h2>
+        <!-- Heading row: ✦ SELECTED WORK ............ YEAR   (04)
+             ✏️ Change the (04) if you add or remove projects. -->
+        <div class="contents-head mono" id="works-heading-row">
+          <h2 class="mono" id="works-heading">
+            <svg class="star" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path d="M12 3c.7 5 2.5 6.8 7.5 7.5-5 .7-6.8 2.5-7.5 7.5-.7-5-2.5-6.8-7.5-7.5C9.5 9.8 11.3 8 12 3z" />
+            </svg>
+            Selected work
+          </h2>
+          <span class="c-year label">Year</span>
+          <span class="c-count">(04)</span>
+        </div>
 
-        <!-- THE PROJECTS
-             Each project is one <li> … </li> block. In each one:
-               href="booth-fest.html" ........ which page it opens
-               project-index-title .......... ✏️ project name
-               project-index-category ....... ✏️ small label on the right
-               img src="…" .................. ✏️ cover image
-                 (put your image in assets/projects/ and write its name here,
-                  e.g. src="assets/projects/booth-fest-cover.jpg")
-               alt="…" ...................... ✏️ short description of the image
+        <!-- THE PROJECTS ✏️  Each project is one <li> … </li> block:
+               href="booth-fest.html" ..... which page it opens
+               data-img="…" ............... image that follows the mouse on hover
+                                            (data-video="….mp4" for a video instead)
+               c-title .................... project name
+               c-yr ....................... year
+               c-thumb .................... the image shown under the title on phones
              To add a project: copy a whole <li> … </li> block and paste it below. -->
-        <ul class="project-index-list">
+        <ul class="contents">
 
-          <!-- Project 1 -->
-          <li class="project-index-item">
-            <a href="booth-fest.html" class="project-index-link">
-              <span class="project-index-title">Booth Fest</span>
-              <span class="project-index-category">Festival identity</span>
-              <img src="assets/projects/poster.jpg" width="1553" height="2400" class="project-index-preview" loading="lazy" alt="Booth Fest project cover" />
+          <li class="contents-row fade-up">
+            <a href="booth-fest.html" data-img="assets/projects/poster.jpg">
+              <span class="c-num mono">(01)</span>
+              <span class="c-title serif">Booth Fest</span>
+              <span class="c-yr mono">[Year]</span>
+              <span class="c-go mono" aria-hidden="true"><span>→</span></span>
+              <img class="c-thumb" src="assets/projects/poster.jpg" width="1553" height="2400" loading="lazy" alt="Booth Fest project cover" />
             </a>
           </li>
 
-          <!-- Project 2 -->
-          <li class="project-index-item">
-            <a href="patches.html" class="project-index-link">
-              <span class="project-index-title">Patches</span>
-              <span class="project-index-category">Platform / identity</span>
-              <img src="assets/projects/patches/patches-hero.jpg" width="1920" height="1080" class="project-index-preview" loading="lazy" alt="Patches poster campaign" />
+          <li class="contents-row fade-up">
+            <a href="patches.html" data-img="assets/projects/patches/patches-hero.jpg" data-video="assets/projects/patches/patches-hero.mp4">
+              <span class="c-num mono">(02)</span>
+              <span class="c-title serif">Patches</span>
+              <span class="c-yr mono">2026</span>
+              <span class="c-go mono" aria-hidden="true"><span>→</span></span>
+              <img class="c-thumb" src="assets/projects/patches/patches-hero.jpg" width="1920" height="1080" loading="lazy" alt="Patches poster campaign" />
             </a>
           </li>
 
-          <!-- Project 3 -->
-          <li class="project-index-item">
-            <a href="feral-by-design.html" class="project-index-link">
-              <span class="project-index-title">Feral By Design</span>
-              <span class="project-index-category">Campaign</span>
-              <img src="assets/projects/poster.jpg" width="1553" height="2400" class="project-index-preview" loading="lazy" alt="Feral By Design project cover" />
+          <li class="contents-row fade-up">
+            <a href="feral-by-design.html" data-img="assets/projects/poster.jpg">
+              <span class="c-num mono">(03)</span>
+              <span class="c-title serif">Feral By Design</span>
+              <span class="c-yr mono">2026–27</span>
+              <span class="c-go mono" aria-hidden="true"><span>→</span></span>
+              <img class="c-thumb" src="assets/projects/poster.jpg" width="1553" height="2400" loading="lazy" alt="Feral By Design project cover" />
             </a>
           </li>
 
-          <!-- Project 4 -->
-          <li class="project-index-item">
-            <a href="deep-breakfast.html" class="project-index-link">
-              <span class="project-index-title">Deep Breakfast</span>
-              <span class="project-index-category">Packaging</span>
-              <img src="assets/projects/poster.jpg" width="1553" height="2400" class="project-index-preview" loading="lazy" alt="Deep Breakfast project cover" />
+          <li class="contents-row fade-up">
+            <a href="deep-breakfast.html" data-img="assets/projects/poster.jpg">
+              <span class="c-num mono">(04)</span>
+              <span class="c-title serif">Deep Breakfast</span>
+              <span class="c-yr mono">[Year]</span>
+              <span class="c-go mono" aria-hidden="true"><span>→</span></span>
+              <img class="c-thumb" src="assets/projects/poster.jpg" width="1553" height="2400" loading="lazy" alt="Deep Breakfast project cover" />
             </a>
           </li>
 
@@ -405,7 +474,7 @@
 
       <!-- 5. COLOPHON ✏️ -->
       <footer class="colophon mono">
-        <p>Set in Instrument Sans &amp; DM Mono.<br />Vibe-coded in Vancouver, BC.</p>
+        <p>© 2026 Stephy Pak<br />Set in Libre Caslon &amp; DM Mono. Vibe-coded in Vancouver, BC.</p>
         <p><a href="#top">Back to top ↑</a></p>
       </footer>
     </div>
@@ -418,6 +487,48 @@
         <span class="play-door-label">Peek</span>
       </a>
     </span>
+
+    <!-- The small image that follows your mouse over the project list (filled in by the script below) -->
+    <figure class="cursor-plate" aria-hidden="true">
+      <div class="cursor-plate-media"></div>
+      <figcaption class="mono"><span class="cursor-plate-title"></span><span>Fig. 1</span></figcaption>
+    </figure>
+
+    <!-- Eased scrolling + fade-ups (see assets/js/smooth.js) -->
+    <script src="assets/js/lenis.min.js"></script>
+    <script src="assets/js/smooth.js"></script>
+
+    <!-- HOVER IMAGE: shows the project's image next to your mouse -->
+    <script>
+      (function () {
+        var plate = document.querySelector(".cursor-plate");
+        var media = plate.querySelector(".cursor-plate-media");
+        var title = plate.querySelector(".cursor-plate-title");
+        var x = 0, y = 0, toX = 0, toY = 0, running = false;
+        function follow() {                                     // glides after the mouse instead of snapping
+          x += (toX - x) * 0.18; y += (toY - y) * 0.18;
+          plate.style.transform = "translate(" + x + "px," + y + "px)";
+          requestAnimationFrame(follow);
+        }
+        document.querySelectorAll(".contents-row a").forEach(function (link) {
+          link.addEventListener("mouseenter", function () {
+            var v = link.dataset.video;
+            media.innerHTML = v
+              ? '<video autoplay muted loop playsinline poster="' + link.dataset.img + '"><source src="' + v + '" type="video/mp4" /></video>'
+              : '<img src="' + link.dataset.img + '" alt="" />';
+            title.textContent = link.querySelector(".c-title").textContent;
+            plate.classList.add("is-on");
+          });
+          link.addEventListener("mouseleave", function () { plate.classList.remove("is-on"); });
+        });
+        document.addEventListener("mousemove", function (e) {
+          var w = plate.offsetWidth || 260, h = plate.offsetHeight || 200;
+          toX = Math.min(e.clientX + 24, window.innerWidth - w - 16);        // stays on screen
+          toY = Math.min(Math.max(e.clientY - h / 2, 16), window.innerHeight - h - 16);
+          if (!running) { x = toX; y = toY; running = true; follow(); }
+        });
+      })();
+    </script>
 
     <!-- LIST / GRID switch -->
     <script>

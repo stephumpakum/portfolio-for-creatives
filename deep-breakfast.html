@@ -6,13 +6,15 @@
     All four project pages are built the same way, so once you know
     one, you know them all.
 
-    WHAT'S IN HERE (top to bottom)
+    WHAT'S IN HERE
     ---------------------------------------------------------------
-    1. FLOATING NAME ..... "Stephy Pak" — goes back to the homepage
-    2. HERO IMAGE ........ first big image                        ✏️
-    3. BRIEF + CREDITS ... short description + role, year, etc.   ✏️
-    4. MORE IMAGES ....... full-width, two side by side, full-width ✏️
-    5. NEXT PROJECT ...... link to the next page
+    LEFT COLUMN (stays pinned while you scroll, on laptops)
+      1. NAME ............ "Stephy Pak" — goes back to the homepage
+      2. TITLE + ABOUT ... project name + a 2–3 sentence brief      ✏️
+      3. CREDITS ......... role, context, year…                    ✏️
+      4. NEXT ............ link to the next project
+    RIGHT COLUMN
+      5. IMAGES .......... stacked, no captions ✏️
 
     ✏️ = things you'll want to edit
     Anything in [square brackets] is a placeholder — replace it.
@@ -38,7 +40,7 @@
     <title>Deep Breakfast — Art Book &amp; CD Packaging | Stephy Pak</title>
     <!-- ✏️ SEO: the DESCRIPTION is the grey text under that link in Google.
          Aim for 120–160 characters. Every page gets its own. -->
-    <meta name="description" content="A printed art book and CD package reimagining Ray Lynch's album Deep Breakfast, with spreads built from network maps of its sounds. By Stephy Pak." />
+    <meta name="description" content="Deep Breakfast: print and packaging design by Stephy Pak. An art book and CD set for Ray Lynch's album, with spreads built from data maps of its sounds." />
     <!-- Tells Google the one "official" address of this page -->
     <link rel="canonical" href="https://stephypak.com/deep-breakfast.html" />
 
@@ -53,90 +55,96 @@
     <link rel="icon" href="./assets/favicon/favicon-32x32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="./assets/favicon/apple-touch-icon.png" />
 
-    <!-- Connects your style file -->
+    <!-- Connects your style files -->
     <link rel="stylesheet" href="./styles/style.css" />
+    <link rel="stylesheet" href="./styles/motion.css" />
   </head>
 
   <body class="project-page">
+    <!-- Crop marks in the four corners -->
+    <span class="crop tl" aria-hidden="true"></span><span class="crop tr" aria-hidden="true"></span>
+    <span class="crop bl" aria-hidden="true"></span><span class="crop br" aria-hidden="true"></span>
 
-    <!-- =================================================================
-         1. FLOATING NAME
-         Stays in the corner as you scroll. Clicking it goes back to the
-         top of the homepage.
-         ================================================================= -->
-    <header class="project-header">
-      <a href="index.html#top" class="project-header-name">Stephy Pak</a>
-    </header>
-
-    <main class="project">
+    <main class="project-spread">
 
       <!-- ===============================================================
-           2. HERO IMAGE — your strongest image of this project ✏️
+           LEFT COLUMN — stays pinned while the images scroll (laptops)
            =============================================================== -->
-      <figure class="project-figure">
-        <img src="assets/projects/poster.jpg" width="1553" height="2400" loading="eager" alt="And that is not all: typographic poster with layered browser warning windows, halftone dots and figures" />
-      </figure>
+      <section class="project-info" aria-label="About this project" data-stick>
 
-      <!-- ===============================================================
-           3. BRIEF + CREDITS ✏️
-           Brief: 2–3 sentences. Credits: each <div> is one row.
-           To add a row, copy a whole  <div class="project-credit">…</div>  line.
-           To remove one, delete its line.
-           =============================================================== -->
-      <section class="project-about" aria-label="About this project">
+        <!-- 1. NAME -->
+        <a href="index.html" class="project-name serif">Stephy Pak</a>
+
+        <div class="project-folio mono">
+          <span>Selected work</span>
+          <span>(04) / (04)</span>
+        </div>
+
+        <!-- 2. TITLE + ABOUT ✏️ -->
+        <h1 class="project-title serif">Deep Breakfast</h1>
+
+        <p class="label mono">About</p>
         <p class="project-brief">[Two or three sentences on the brief: what Deep Breakfast is and what you set out to make.]</p>
+        <!-- Optional: more detail in the small typewriter font. Delete if you don't need it.
+        <p class="project-body">[A few more lines about the process or outcome.]</p>
+        -->
+
+        <!-- 3. CREDITS ✏️  Each <div> is one item (they sit two to a row).
+             Copy a whole line to add one, delete a line to remove one. -->
         <dl class="project-credits">
-          <div class="project-credit"><dt>Project</dt><dd>Deep Breakfast</dd></div>
           <div class="project-credit"><dt>Role</dt><dd>Designer</dd></div>
           <div class="project-credit"><dt>Context</dt><dd>Mentorship project</dd></div>
           <div class="project-credit"><dt>Mentor</dt><dd>Dominic Prevost, Executive Creative Director, Resonance</dd></div>
           <div class="project-credit"><dt>Year</dt><dd>[Year]</dd></div>
         </dl>
+
+        <!-- 4. NEXT  (the pages loop: 1 → 2 → 3 → 4 → back to 1) -->
+        <nav class="project-turn mono" aria-label="Project navigation">
+          <a href="index.html#works-heading">← All work</a>
+          <a href="booth-fest.html" class="project-next">
+            <span class="label">Next (01)</span>
+            <span class="project-next-title serif">Booth Fest →</span>
+          </a>
+        </nav>
       </section>
 
       <!-- ===============================================================
-           4. MORE IMAGES ✏️
+           5. IMAGES ✏️
            Each <figure> … </figure> is one image.
-             • copy a figure block to add an image
-             • delete a figure block to remove one
-             • <figcaption> is an optional caption — delete it if you don't want one
+             • copy a figure block to add an image, delete one to remove it
+             • class="fade-up" makes it ease in as you scroll to it
            =============================================================== -->
+      <section class="project-plates" aria-label="Project images">
+          <figure class="project-figure fade-up">
+            <img src="assets/projects/poster.jpg" width="1553" height="2400" loading="eager" alt="And that is not all: typographic poster with layered browser warning windows, halftone dots and figures" />
+          </figure>
 
-      <!-- Full-width image -->
-      <figure class="project-figure">
-        <img src="assets/projects/poster.jpg" width="1553" height="2400" loading="lazy" alt="And that is not all: typographic poster with layered browser warning windows, halftone dots and figures" />
-        <figcaption>[Optional caption]</figcaption>
-      </figure>
+          <!-- Full-width image -->
+          <figure class="project-figure fade-up">
+            <img src="assets/projects/poster.jpg" width="1553" height="2400" loading="lazy" alt="And that is not all: typographic poster with layered browser warning windows, halftone dots and figures" />
+          </figure>
 
-      <!-- Two images side by side (they stack on phones) -->
-      <div class="project-pair">
-        <figure class="project-figure">
-          <img src="assets/projects/poster.jpg" width="1553" height="2400" loading="lazy" alt="And that is not all: typographic poster with layered browser warning windows, halftone dots and figures" />
-        </figure>
-        <figure class="project-figure">
-          <img src="assets/projects/poster.jpg" width="1553" height="2400" loading="lazy" alt="And that is not all: typographic poster with layered browser warning windows, halftone dots and figures" />
-        </figure>
-      </div>
+          <!-- Two images side by side (they stack on phones) -->
+          <div class="project-pair fade-up">
+            <figure class="project-figure">
+              <img src="assets/projects/poster.jpg" width="1553" height="2400" loading="lazy" alt="And that is not all: typographic poster with layered browser warning windows, halftone dots and figures" />
+            </figure>
+            <figure class="project-figure">
+              <img src="assets/projects/poster.jpg" width="1553" height="2400" loading="lazy" alt="And that is not all: typographic poster with layered browser warning windows, halftone dots and figures" />
+            </figure>
+          </div>
 
-      <!-- Full-width image -->
-      <figure class="project-figure">
-        <img src="assets/projects/poster.jpg" width="1553" height="2400" loading="lazy" alt="And that is not all: typographic poster with layered browser warning windows, halftone dots and figures" />
-      </figure>
-
+          <!-- Full-width image -->
+          <figure class="project-figure fade-up">
+            <img src="assets/projects/poster.jpg" width="1553" height="2400" loading="lazy" alt="And that is not all: typographic poster with layered browser warning windows, halftone dots and figures" />
+          </figure>
+        <!-- ✏️ Copyright line -->
+        <p class="project-copyright mono">© 2026 Stephy Pak</p>
+      </section>
     </main>
 
-    <!-- =================================================================
-         5. NEXT PROJECT
-         Left: back to the work list. Right: the next project's page.
-         (The pages loop: 1 → 2 → 3 → 4 → back to 1.)
-         ================================================================= -->
-    <footer class="project-footer">
-      <a href="index.html#works-heading" class="project-back">← All work</a>
-      <a href="booth-fest.html" class="project-next">
-        <span class="project-next-label">Next</span>
-        <span class="project-next-title">Booth Fest →</span>
-      </a>
-    </footer>
-
+    <!-- Eased scrolling + fade-ups (see assets/js/smooth.js) -->
+    <script src="assets/js/lenis.min.js"></script>
+    <script src="assets/js/smooth.js"></script>
   </body>
 </html>

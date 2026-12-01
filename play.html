@@ -43,6 +43,8 @@
     <link rel="apple-touch-icon" href="./assets/favicon/apple-touch-icon.png" />
 
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=DM+Mono:wght@400;500&display=swap" />
+    <!-- Caslon font + eased scroll / fade-up styles, shared with every page -->
+    <link rel="stylesheet" href="./styles/motion.css" />
     <style>
       :root {
         --ink: #0c0a24; --paper: #fdfdfd; --pink: #0c0a24; --grey: #8a8899;
@@ -72,7 +74,7 @@
       .crop.tl { top: 14px; left: 14px; } .crop.tr { top: 14px; right: 14px; transform: scaleX(-1); }
       .crop.bl { bottom: 14px; left: 14px; transform: scaleY(-1); } .crop.br { bottom: 14px; right: 14px; transform: scale(-1); }
       .masthead { display: flex; justify-content: space-between; align-items: baseline; }
-      .masthead .name { font-size: 1.5rem; font-weight: 500; letter-spacing: -0.01em; }
+      .masthead .name { font-size: 1.75rem; letter-spacing: 0; }   /* Caslon, via class="serif" */
       .masthead a:hover { color: var(--pink); }
 
       /* 2. ABOUT */
@@ -90,18 +92,21 @@
       .portrait .frame { aspect-ratio: 4 / 5; background: #ecebe8; display: grid; place-items: center; color: var(--grey); }
       .portrait figcaption { margin-top: 0.5rem; }
       /* Label column on the left, writing on the right (like a magazine feature) */
+      .about-side p:not(.label), .links { letter-spacing: -0.03em; }
       .about-side { grid-column: 1 / 4; display: flex; flex-direction: column; gap: 0.9rem; border-top: 1px solid var(--ink); padding-top: 0.6rem; }
       .about-side .label { margin-bottom: 0; }
+      .about-side .label + p { margin-top: -0.5rem; }
+      .ext { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
       .links { display: flex; flex-direction: column; gap: 0.15rem; margin-top: auto; }
       .links a { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
       .bio { grid-column: 5 / 13; border-top: 1px solid var(--ink); padding-top: 0.6rem; }
-      .bio-lead {                                    /* the standfirst */
-        font-weight: 400; font-size: clamp(1.15rem, 1.6vw, 1.5rem);   /* ✏️ size of the intro line */
-        line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; max-width: 30ch;
+      .bio-lead {                                    /* the standfirst, in Caslon */
+        font-size: clamp(1.75rem, 2.8vw, 2.75rem);   /* ✏️ size of the intro line */
+        line-height: 1.08; letter-spacing: -0.008em; text-wrap: balance; max-width: 22ch;
         margin-bottom: 1.75rem;
       }
       .bio-cols { columns: 2; column-gap: var(--edge); max-width: 62rem; }   /* ✏️ bio in two columns; max-width keeps lines a comfortable length on big screens */
-      .bio-p { font-size: 0.8125rem; line-height: 1.5; margin-bottom: 0.7rem; text-wrap: pretty; break-inside: avoid;   /* ✏️ bio text size */ }
+      .bio-p { font-family: var(--mono); font-size: 0.8125rem; line-height: 1.5; letter-spacing: -0.03em; margin-bottom: 0.7rem; text-wrap: pretty; break-inside: avoid;   /* ✏️ bio text size */ }
 
       /* 3. PHOTO GRID */
       .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -192,16 +197,21 @@
 
       <!-- 1. MASTHEAD -->
       <header class="masthead">
-        <a href="index.html" class="name">Stephy Pak</a>
+        <a href="index.html" class="name serif">Stephy Pak</a>
         <a href="index.html" class="mono">← Back to work</a>
       </header>
 
       <!-- 2. ABOUT ✏️ -->
-      <section class="about" aria-labelledby="about-heading">
+      <section class="about fade-up" aria-labelledby="about-heading">
         <!-- LEFT: small label column, like a magazine's section marker -->
         <aside class="about-side mono">
           <p class="label">About</p>
           <p>Stephy Pak<br />Brand designer<br />Vancouver, BC</p>
+          <!-- ✏️ School + awards (outbound links help Google trust the site) -->
+          <p class="label">Studying</p>
+          <p><a class="ext" href="https://www.ideaschoolofdesign.com/" target="_blank" rel="noopener">Visual Communication, Branding — IDEA School of Design ↗</a></p>
+          <p class="label">Recognition</p>
+          <p><a class="ext" href="https://descan.ca/2025-salazar-student-award-winners/" target="_blank" rel="noopener">Honourable Mention, Interactive/UX/UI — DesCan Salazar Student Awards 2025 ↗</a></p>
           <!-- ✏️ Replace each # with your real link -->
           <ul class="links">
             <li><a href="mailto:stephypak@gmail.com">Email</a></li>
@@ -213,11 +223,11 @@
 
         <!-- RIGHT: standfirst (the intro line) + the bio in two columns -->
         <div class="bio">
-          <h1 class="bio-lead" id="about-heading">A brand designer who's curious about how people live, dress and spend their time.</h1>
+          <h1 class="bio-lead serif" id="about-heading">A brand designer who's curious about how people live, dress and spend their time.</h1>
           <!-- ✏️ Your bio. Each <p> is one paragraph; they flow across two columns. -->
           <div class="bio-cols">
           <p class="bio-p">I feel electrified wandering new cities, islands and the side streets nobody put on the map, and I always come home with a camera roll full of shop signs, packaging and street style.</p>
-          <p class="bio-p">Fashion is how I read a place. I work in luxury retail, and I love the details people feel before they notice them: how a store sounds, how a bag gets wrapped, what a colour says before anyone speaks. (For the record, I'm a True Summer.)</p>
+          <p class="bio-p">Fashion is how I read a place. I work in luxury retail, and I love the details people feel before they notice them: how a store sounds, how a bag gets wrapped, what a colour says before anyone speaks. (For the record, I'm a <a class="music" href="https://theconceptwardrobe.com/true-summer-a-comprehensive-guide" target="_blank" rel="noopener">True Summer</a>.)</p>
           <p class="bio-p">Wherever I am, I go looking for galleries, record shops, zines and pop-ups, and I keep the small stuff: tickets, tags, receipts with good type. Some of it is in the photos below.</p>
           <p class="bio-p">I don't think there's anything wrong with eating well, dressing well and exploring the world. It's never a waste. What I love about design is getting into the things that shape those experiences.</p>
           <!-- ✏️ Song: skydiiiving by gush. To change it, paste a new Spotify song link into href="…" below
@@ -243,13 +253,13 @@
 
       <!-- 4. COLOPHON -->
       <footer class="colophon mono">
-        <p>Set in Instrument Sans &amp; DM Mono.<br />Vibe-coded in Vancouver, BC.</p>
+        <p>© 2026 Stephy Pak<br />Set in Libre Caslon &amp; DM Mono. Vibe-coded in Vancouver, BC.</p>
         <p><a href="#top">Back to top ↑</a></p>
       </footer>
     </div>
 
     <!-- LIGHTBOX (filled in by the script below) -->
-    <div class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <div class="lightbox" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Photo viewer">
       <span class="lb-count mono"></span>
       <button type="button" class="lb-btn lb-close">Close ✕</button>
       <button type="button" class="lb-btn lb-prev" aria-label="Previous photo">←</button>
@@ -269,6 +279,9 @@
            • 12 photos show at a time ("one batch"). Each click of
              "New batch" shows the next 12. Add as many as you like.
          ================================================================= -->
+    <!-- Eased scrolling + fade-ups (see assets/js/smooth.js) -->
+    <script src="assets/js/lenis.min.js"></script>
+    <script src="assets/js/smooth.js"></script>
     <script>
       var PHOTOS = [
         { src: "assets/peek/gallery-installation.jpg", w: 1200, h: 1600, alt: "Installation of hanging plant sculptures on wheeled stands, lit by bare bulbs in a white gallery", caption: "Gallery" },
@@ -331,7 +344,17 @@
         { video: "assets/peek/arcade.mp4", src: "assets/peek/arcade.jpg", w: 1080, h: 1920, alt: "Two old arcade cabinets with glowing screens and round stools", caption: "Arcade" },
         { video: "assets/peek/plaza.mp4", src: "assets/peek/plaza.jpg", w: 1080, h: 608, alt: "People walking under a white curved canopy in a paved plaza", caption: "Plaza" },
       ];
-      var PER_BATCH = 12;                                        // ✏️ photos per batch
+      var PER_BATCH = 12;
+
+      // 📈 HIT COUNTER (invisible) — uses the free service hits.sh. No cookies, nothing shown on the page.
+      //    See your numbers any time:
+      //      Peek page views ...... https://hits.sh/stephypak.com/play.html/
+      //      "New batch" clicks .... https://hits.sh/stephypak.com/play.html/new-batch/
+      function countHit(name) {
+        if (location.hostname !== "stephypak.com") return;      // only counts on the live site, not while you test
+        new Image().src = "https://hits.sh/stephypak.com/play.html" + (name ? "/" + name : "") + ".svg";
+      }
+      countHit();                                        // ✏️ photos per batch
 
       (function () {
         var grid = document.querySelector(".photos");
@@ -352,8 +375,10 @@
             html += '<figure class="photo" tabindex="0" data-i="' + (start + k) + '">' + media + '</figure>';
           });
           grid.innerHTML = html;
+          if (window.siteReveal) window.siteReveal(grid.querySelectorAll(".photo"));   // photos ease in
         }
         btn.addEventListener("click", function () {
+          countHit("new-batch");                                 // 📈 counts "New batch" clicks
           batch = (batch + 1) % total;                           // loops back to the first batch at the end
           grid.classList.add("is-swapping");
           btn.classList.add("is-spinning");
@@ -373,8 +398,8 @@
             : '<img src="' + p.src + '" alt="' + p.alt + '" />';
           lbCount.textContent = String(current + 1).padStart(2, "0") + " / " + String(pool.length).padStart(2, "0");
         }
-        function open(i) { lastFocus = document.activeElement; show(i); lb.classList.add("is-open"); document.body.style.overflow = "hidden"; lb.querySelector(".lb-close").focus(); }
-        function close() { lb.classList.remove("is-open"); lbMedia.innerHTML = ""; document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); }
+        function open(i) { lastFocus = document.activeElement; show(i); lb.classList.add("is-open"); document.body.style.overflow = "hidden"; if (window.siteLenis) window.siteLenis.stop(); lb.querySelector(".lb-close").focus(); }
+        function close() { lb.classList.remove("is-open"); lbMedia.innerHTML = ""; document.body.style.overflow = ""; if (window.siteLenis) window.siteLenis.start(); if (lastFocus) lastFocus.focus(); }
         grid.addEventListener("click", function (e) { var f = e.target.closest(".photo"); if (f) open(+f.dataset.i); });
         grid.addEventListener("keydown", function (e) { var f = e.target.closest(".photo"); if (f && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(+f.dataset.i); } });
         lb.querySelector(".lb-close").addEventListener("click", close);
