@@ -174,6 +174,8 @@
       @media (max-width: 760px) { .lb-prev, .lb-next { top: auto; bottom: 0.75rem; transform: none; } }
 
       /* 4. COLOPHON */
+      .peek-counter { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.4rem; color: var(--grey); }
+      .peek-count { height: 20px; width: auto; margin-left: -6px; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.4); }   /* badge blends into the page */
       .colophon { display: flex; justify-content: space-between; gap: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--ink); }
 
       /* PHONES */
@@ -187,6 +189,7 @@
       @media (prefers-reduced-motion: reduce) { .photos, .fishcake { transition: none; animation: none; filter: drop-shadow(0 0 6px rgba(12, 10, 36, 0.6)); } }
           /* Accent is black now, so hovers fade instead of changing colour */
       a:hover, a:focus-visible, .lb-btn:hover, .new-batch:hover { opacity: 0.55; }
+
     </style>
   </head>
 
@@ -253,7 +256,9 @@
 
       <!-- 4. COLOPHON -->
       <footer class="colophon mono">
-        <p>© 2026 Stephy Pak<br />Set in Libre Caslon &amp; DM Mono. Vibe-coded in Vancouver, BC.</p>
+        <p>© 2026 Stephy Pak<br />Set in Libre Caslon &amp; DM Mono. Vibe-coded in Vancouver, BC.<br />
+        <!-- 📈 the visible counter (filled in by the script at the bottom) -->
+        <span class="peek-counter"><img class="peek-count" alt="Number of times this page has been viewed" height="20" /></span></p>
         <p><a href="#top">Back to top ↑</a></p>
       </footer>
     </div>
@@ -338,6 +343,14 @@
         { src: "assets/peek/angel-wings.jpg", w: 1052, h: 1600, alt: "Two girls with angel-wing accessories crossing a wet street under a clear umbrella", caption: "Street style" },
         { src: "assets/peek/collage-bundle.jpg", w: 1273, h: 1600, alt: "Wrapped collage bundle of papers tied with polka-dot ribbon and a beaded charm", caption: "Collage" },
         { src: "assets/peek/fog-coast.jpg", w: 1526, h: 1600, alt: "Foggy sea over black volcanic rocks with green shrubs and a gull", caption: "Coast" },
+        { src: "assets/peek/fudge-magazine.jpg", w: 1200, h: 1600, alt: "Hands holding a FUDGE fashion magazine over a candlelit restaurant table with wine glasses", caption: "Fudge" },
+        { src: "assets/peek/marly-cards.jpg", w: 1200, h: 1600, alt: "Fanned playing cards with red spades in front of an illustrated Parfums de Marly gift box on a gold mirrored stand", caption: "Cards" },
+        { src: "assets/peek/english-bay-sunset.jpg", w: 1200, h: 1600, alt: "Sunset over English Bay with cargo ships on the horizon and dark sand in the foreground", caption: "English Bay" },
+        { src: "assets/peek/street-posters.jpg", w: 1200, h: 1600, alt: "Wheat-pasted street posters, including a Looking for a real woman poster with tear-off tabs", caption: "Street posters" },
+        { src: "assets/peek/birthday-sundae.jpg", w: 1600, h: 1200, alt: "Soft serve sundae with sprinkles and a single lit birthday candle on a marble table", caption: "Birthday" },
+        { src: "assets/peek/loewe-scent-book.jpg", w: 1600, h: 1200, alt: "Hand with pink nails holding open a scent booklet with orange and green colour blocks, LOEWE candles behind", caption: "Scent book" },
+        { src: "assets/peek/loewe-bags.jpg", w: 1200, h: 1600, alt: "Yellow LOEWE shopping bags and a gift box with ghost artwork on a blue plinth, with a plush flower bouquet", caption: "Gift wrap" },
+        { src: "assets/peek/bakery-bag.jpg", w: 1200, h: 1600, alt: "Paper bag of wrapped pastries and breads on a stone floor in front of green tiles", caption: "Bakery run" },
         { video: "assets/peek/scooter-cat.mp4", src: "assets/peek/scooter-cat.jpg", w: 1080, h: 1920, alt: "Tabby cat sitting on a parked scooter in a narrow lit alley at night", caption: "Scooter cat" },
         { video: "assets/peek/gallery-portrait.mp4", src: "assets/peek/gallery-portrait.jpg", w: 1080, h: 1920, alt: "Child standing in a white gallery looking at a screen showing a woman's face", caption: "Gallery" },
         { video: "assets/peek/tuxedo-cat.mp4", src: "assets/peek/tuxedo-cat.jpg", w: 1080, h: 810, alt: "Black and white cat on a stone ledge being petted", caption: "Street cat" },
@@ -346,15 +359,24 @@
       ];
       var PER_BATCH = 12;
 
-      // 📈 HIT COUNTER (invisible) — uses the free service hits.sh. No cookies, nothing shown on the page.
-      //    See your numbers any time:
+      // 📈 HIT COUNTER — uses the free service hits.sh (no cookies).
+      //    • Peek page views show in the footer ("Peeked at …").
+      //    • "New batch" clicks are counted quietly.
+      //    Full stats any time:
       //      Peek page views ...... https://hits.sh/stephypak.com/play.html/
       //      "New batch" clicks .... https://hits.sh/stephypak.com/play.html/new-batch/
+      var LIVE = location.hostname === "stephypak.com";          // only counts on the live site, not while you test
       function countHit(name) {
-        if (location.hostname !== "stephypak.com") return;      // only counts on the live site, not while you test
-        new Image().src = "https://hits.sh/stephypak.com/play.html" + (name ? "/" + name : "") + ".svg";
+        if (!LIVE) return;
+        new Image().src = "https://hits.sh/stephypak.com/play.html/" + name + ".svg";
       }
-      countHit();                                        // ✏️ photos per batch
+      (function () {
+        var badge = document.querySelector(".peek-count");
+        if (!badge) return;
+        if (!LIVE) { badge.replaceWith(document.createTextNode("Peeked at — (count shows on the live site)")); return; }
+        // ✏️ the badge's look: label text, colours (hex, no #) and style
+        badge.src = "https://hits.sh/stephypak.com/play.html.svg?style=flat-square&label=peeked%20at&color=fff9f7&labelColor=fff9f7";
+      })();                                        // ✏️ photos per batch
 
       (function () {
         var grid = document.querySelector(".photos");
@@ -420,5 +442,9 @@
         });
       })();
     </script>
-  </body>
+      <!-- Custom cursor (see assets/js/cursor.js) -->
+    <script src="assets/js/cursor.js" defer></script>
+    <!-- Sleepy buddy that wakes up on fun stuff (see assets/js/peek-buddy.js) -->
+    <script src="assets/js/peek-buddy.js" defer></script>
+</body>
 </html>

@@ -84,20 +84,20 @@
         <h1 class="project-title serif">Patches</h1>
 
         <p class="label mono">About</p>
-        <p class="project-brief">Patches is a home decor platform built on adaptation, not duplication: one detail at a time, not a whole room generated in seconds. Every post carries where it came from, what changed, and enough of the how-to to try it yourself.</p>
-        <p class="project-brief">Patches assumes its audience already has taste, and is building the skill to execute it.</p>
+        <p class="project-brief">A home decor platform built on adaptation, not duplication: one detail at a time, with where it came from, what changed and how to make it yours.</p>
+        <p class="project-brief">For people who already have taste and are building the skill to execute it.</p>
 
         <!-- Optional extra sections: copy a label + paragraph pair to add one ✏️ -->
         <p class="label mono project-section">Challenge</p>
-        <p class="project-body">Modern home decor has become instant. Apps generate a finished room in seconds, and content moves on before anyone has lived with it. People end up with spaces that look right in a photo and fit no one in particular, because nothing about them was actually made. Patches needed to prove that adaptation, not generation, is what actually makes a space feel like someone&#x27;s own.</p>
+        <p class="project-body">Apps generate a finished room in seconds. It looks right in a photo and fits no one, because nothing in it was made. Patches had to prove that adaptation, not generation, makes a space feel like someone&#x27;s own.</p>
 
         <p class="label mono project-section">Outcome</p>
-        <p class="project-body">Patches is built around one detail at a time, not a whole room. Origin, adaptation, and how-to are structured data, not captions, so lineage is visible rather than claimed.</p>
+        <p class="project-body">One detail at a time, not a whole room. Origin, changes and how-to are built in, so every idea&#x27;s lineage is shown, not claimed.</p>
 
         <!-- 3. CREDITS ✏️  Each <div> is one item (they sit two to a row).
              Copy a whole line to add one, delete a line to remove one. -->
         <dl class="project-credits">
-          <div class="project-credit"><dt>Role</dt><dd>Designer</dd></div>
+          <div class="project-credit"><dt>Role</dt><dd>App concept, brand &amp; web design</dd></div>
           <div class="project-credit"><dt>Context</dt><dd>A home decor platform designed for creatives, inspired by creators</dd></div>
           <div class="project-credit"><dt>Year</dt><dd>2026</dd></div>
         </dl>
@@ -119,20 +119,27 @@
              • class="fade-up" makes it ease in as you scroll to it
            =============================================================== -->
       <section class="project-plates" aria-label="Project images">
-        <!-- ✏️ The scroll: the designs set flat beside photos, poster rows and
-             browser windows. Images are in assets/projects/patches/ (patches-01 … 10). -->
+        <!-- ✏️ The scroll tells the story in order: IDENTITY → CAMPAIGN → APP → WEB.
+             Images are in assets/projects/patches/. Move a <figure> block to reorder. -->
+
+
+        <!-- ===== IDENTITY ===== -->
         <figure class="project-figure fade-up">
           <img src="assets/projects/patches/patches-01-wordmark.jpg" width="2000" height="1325" alt="The Patches wordmark in cream on a teal film photo of a tree line, with an orange light leak at the left" />
         </figure>
 
+
+        <!-- ===== CAMPAIGN ===== -->
         <!-- A looping video instead of an image.
              muted + playsinline = browsers only autoplay videos with no sound.
              poster = the still image shown while the video loads.
              aria-label = the "alt text" for a video (read out by screen readers). -->
         <figure class="project-figure fade-up">
-          <video autoplay muted loop playsinline
+          <!-- style="background…" = the still image shows even if a browser won't play the video -->
+          <video autoplay muted loop playsinline preload="auto"
             width="1920" height="1080"
             poster="assets/projects/patches/patches-hero.jpg"
+            style="background: #2a3016 url(assets/projects/patches/patches-hero.jpg) center / cover no-repeat;"
             aria-label="Three Patches posters on a dark green background: a green poster with cat photos reading &quot;Seen at theirs. Made at yours.&quot;, a video of friends laughing on a couch at a basement hangout, and a yellow poster reading &quot;In your space&quot; with the Patches wordmark.">
             <source src="assets/projects/patches/patches-hero.mp4" type="video/mp4" />
           </video>
@@ -144,10 +151,6 @@
 
         <figure class="project-figure fade-up">
           <img src="assets/projects/patches/patches-03-seen-at-theirs.jpg" width="2000" height="1333" loading="lazy" alt="Left: the whole green Seen at theirs. Made at yours. poster on olive. Right: a warm film photo of friends at a candlelit house party" />
-        </figure>
-
-        <figure class="project-figure fade-up">
-          <img src="assets/projects/patches/patches-04-web-patchwork.jpg" width="2000" height="1250" loading="lazy" alt="The Patchwork, the Patches website feed, in a browser window on a dark background" />
         </figure>
 
         <figure class="project-figure fade-up">
@@ -163,20 +166,33 @@
         </figure>
 
         <figure class="project-figure fade-up">
+          <img src="assets/projects/patches/patches-09-its-the-patch-blue.jpg" width="2000" height="1333" loading="lazy" alt="Left: friends around a candlelit dinner table. Right: the blue It&#x27;s the Patch poster with a red cushion" />
+        </figure>
+
+
+        <!-- ===== APP ===== -->
+        <figure class="project-figure fade-up">
+          <img src="assets/projects/patches/patches-10-app-patch.jpg" width="2000" height="1333" loading="lazy" alt="Left: a patch detail page on a phone, on green. Right: the yellow It&#x27;s the Patch poster with a red plant pot" />
+        </figure>
+
+        <figure class="project-figure fade-up">
           <img src="assets/projects/patches/patches-07-app-feed.jpg" width="2000" height="1333" loading="lazy" alt="Left: the Patches app feed on a phone, on yellow. Right: a green film photo with a faint rainbow and an orange light leak" />
+        </figure>
+
+        <figure class="project-figure fade-up">
+          <img src="assets/projects/patches/patches-07b-laptop-post.jpg" width="2000" height="1333" loading="lazy" alt="Left: a laptop on a wooden desk showing The Patchwork feed. Right: the Post your version screen on a phone, on pink" />
+        </figure>
+
+
+        <!-- ===== WEB ===== -->
+        <figure class="project-figure fade-up">
+          <img src="assets/projects/patches/patches-04-web-patchwork.jpg" width="2000" height="1250" loading="lazy" alt="The Patchwork, the Patches website feed, in a browser window on a dark background" />
         </figure>
 
         <figure class="project-figure fade-up">
           <img src="assets/projects/patches/patches-08-web-patch-page.jpg" width="2000" height="1250" loading="lazy" alt="A Patches patch page for a fabric curtain ornament, in a browser window on a dark background" />
         </figure>
 
-        <figure class="project-figure fade-up">
-          <img src="assets/projects/patches/patches-09-its-the-patch-blue.jpg" width="2000" height="1333" loading="lazy" alt="Left: friends around a candlelit dinner table. Right: the blue It&#x27;s the Patch poster with a red cushion" />
-        </figure>
-
-        <figure class="project-figure fade-up">
-          <img src="assets/projects/patches/patches-10-app-patch.jpg" width="2000" height="1333" loading="lazy" alt="Left: a patch detail page on a phone, on green. Right: the yellow It&#x27;s the Patch poster with a red plant pot" />
-        </figure>
         <!-- ✏️ Copyright line -->
         <p class="project-copyright mono">© 2026 Stephy Pak</p>
       </section>
@@ -185,5 +201,9 @@
     <!-- Eased scrolling + fade-ups (see assets/js/smooth.js) -->
     <script src="assets/js/lenis.min.js"></script>
     <script src="assets/js/smooth.js"></script>
-  </body>
+      <!-- Custom cursor (see assets/js/cursor.js) -->
+    <script src="assets/js/cursor.js" defer></script>
+    <!-- Sleepy buddy that wakes up on fun stuff (see assets/js/peek-buddy.js) -->
+    <script src="assets/js/peek-buddy.js" defer></script>
+</body>
 </html>

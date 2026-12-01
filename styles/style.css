@@ -711,8 +711,10 @@ a {
   max-width: 44ch;
   font-family: var(--mono);
   font-size: 0.875rem;                   /* ✏️ size */
-  line-height: 1.45;
-  letter-spacing: -0.03em;
+  line-height: 1.28;                     /* ✏️ space between lines */
+  letter-spacing: -0.06em;               /* ✏️ tracking: more negative = tighter */
+  word-spacing: -0.12em;                 /* tightens the gaps between words too */
+  font-kerning: normal;
   text-wrap: pretty;                     /* avoids a lonely last word */
 }
 .project-body {                          /* optional extra detail, in DM Mono */
@@ -720,8 +722,10 @@ a {
   margin-top: 1.25rem;
   font-family: var(--mono);
   font-size: 0.8125rem;
-  line-height: 1.45;
-  letter-spacing: -0.03em;
+  line-height: 1.28;
+  letter-spacing: -0.06em;
+  word-spacing: -0.12em;
+  font-kerning: normal;
   text-wrap: pretty;
 }
 
@@ -749,8 +753,9 @@ a {
 .project-credit dd {
   font-family: var(--mono);
   font-size: 0.8125rem;
-  line-height: 1.35;
-  letter-spacing: -0.03em;
+  line-height: 1.25;
+  letter-spacing: -0.06em;
+  word-spacing: -0.12em;
 }
 
 /* "← ALL WORK" and "NEXT (03)  Feral By Design →" */
@@ -826,7 +831,7 @@ a {
     column-gap: var(--edge);
   }
   .project-info {
-    grid-column: 1 / 6;                  /* ✏️ info takes 5 of 12 columns */
+    grid-column: 1 / 5;                  /* ✏️ info takes 4 of 12 columns */
     align-self: start;
     position: sticky;
     /* Pinned to the top. If the info is taller than the screen, smooth.js
@@ -836,7 +841,7 @@ a {
     padding-right: 1rem;
   }
   .project-plates {
-    grid-column: 6 / 13;                 /* images take the other 7 */
+    grid-column: 5 / 13;                 /* images take the other 8 */
     padding-top: 2.75rem;
   }
 }
