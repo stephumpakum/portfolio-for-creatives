@@ -40,7 +40,7 @@
     <title>Deep Breakfast — Art Book &amp; CD Packaging | Stephy Pak</title>
     <!-- ✏️ SEO: the DESCRIPTION is the grey text under that link in Google.
          Aim for 120–160 characters. Every page gets its own. -->
-    <meta name="description" content="Deep Breakfast: print and packaging design by Stephy Pak. An art book and CD set for Ray Lynch's album, with spreads built from data maps of its sounds." />
+    <meta name="description" content="Found Sound: an art book and CD package for Ray Lynch's Deep Breakfast, with spreads built from data maps of its sounds. Print and packaging by Stephy Pak." />
     <!-- Tells Google the one "official" address of this page -->
     <link rel="canonical" href="https://stephypak.com/deep-breakfast.html" />
 
@@ -84,18 +84,23 @@
         <h1 class="project-title serif">Deep Breakfast</h1>
 
         <p class="label mono">About</p>
-        <p class="project-brief">[Two or three sentences on the brief: what Deep Breakfast is and what you set out to make.]</p>
-        <!-- Optional: more detail in the small typewriter font. Delete if you don't need it.
-        <p class="project-body">[A few more lines about the process or outcome.]</p>
-        -->
+        <p class="project-brief">Found Sound reimagines a found CD, Ray Lynch&#x27;s 1986 New Age album Deep Breakfast, as a printed art book and a limited-edition CD package.</p>
+        <p class="project-brief">We can only be inspired by the art we take the time to notice.</p>
+
+        <!-- Optional extra sections: copy a label + paragraph pair to add one ✏️ -->
+        <p class="label mono project-section">Challenge</p>
+        <p class="project-body">Streaming has turned music into an endless flow of content. The artwork, packaging and booklets that once came with an album have faded, and with them the cues that tell a listener to slow down and pay attention.</p>
+
+        <p class="label mono project-section">Outcome</p>
+        <p class="project-body">One spread per track, built from network maps of the album&#x27;s sounds, plus a CD package with a Good Morning sticker. Listening becomes something you hold, open and notice.</p>
 
         <!-- 3. CREDITS ✏️  Each <div> is one item (they sit two to a row).
              Copy a whole line to add one, delete a line to remove one. -->
         <dl class="project-credits">
-          <div class="project-credit"><dt>Role</dt><dd>Designer</dd></div>
-          <div class="project-credit"><dt>Context</dt><dd>Mentorship project</dd></div>
+          <div class="project-credit"><dt>Role</dt><dd>Art direction, print &amp; packaging design</dd></div>
+          <div class="project-credit"><dt>Context</dt><dd>Mentorship project, DSGN 320</dd></div>
           <div class="project-credit"><dt>Mentor</dt><dd>Dominic Prevost, Executive Creative Director, Resonance</dd></div>
-          <div class="project-credit"><dt>Year</dt><dd>[Year]</dd></div>
+          <div class="project-credit"><dt>Year</dt><dd>2025</dd></div>
         </dl>
 
         <!-- 4. NEXT  (the pages loop: 1 → 2 → 3 → 4 → back to 1) -->
@@ -115,29 +120,63 @@
              • class="fade-up" makes it ease in as you scroll to it
            =============================================================== -->
       <section class="project-plates" aria-label="Project images">
-          <figure class="project-figure fade-up">
-            <img src="assets/projects/poster.jpg" width="1553" height="2400" loading="eager" alt="And that is not all: typographic poster with layered browser warning windows, halftone dots and figures" />
-          </figure>
+        <!-- ✏️ The scroll goes: FLIP-THROUGH → COVERS → ART BOOK (one spread per track) → CD PACKAGE.
+             Images are in assets/projects/deep-breakfast/. Move a <figure> block to reorder. -->
 
-          <!-- Full-width image -->
-          <figure class="project-figure fade-up">
-            <img src="assets/projects/poster.jpg" width="1553" height="2400" loading="lazy" alt="And that is not all: typographic poster with layered browser warning windows, halftone dots and figures" />
-          </figure>
+        <!-- ===== FLIP-THROUGH ===== -->
+        <!-- Looping video: cover → spreads I–VIII → back cover. -->
+        <figure class="project-figure fade-up">
+          <video autoplay muted loop playsinline preload="auto"
+            width="1920" height="1080"
+            poster="assets/projects/deep-breakfast/db-00-flip-through.jpg"
+            style="background: #000 url(assets/projects/deep-breakfast/db-00-flip-through.jpg) center / cover no-repeat;"
+            aria-label="Flip-through of the Deep Breakfast art book on black: the cover, all eight spreads, then the back cover.">
+            <source src="assets/projects/deep-breakfast/db-00-flip-through.mp4" type="video/mp4" />
+          </video>
+        </figure>
 
-          <!-- Two images side by side (they stack on phones) -->
-          <div class="project-pair fade-up">
-            <figure class="project-figure">
-              <img src="assets/projects/poster.jpg" width="1553" height="2400" loading="lazy" alt="And that is not all: typographic poster with layered browser warning windows, halftone dots and figures" />
-            </figure>
-            <figure class="project-figure">
-              <img src="assets/projects/poster.jpg" width="1553" height="2400" loading="lazy" alt="And that is not all: typographic poster with layered browser warning windows, halftone dots and figures" />
-            </figure>
-          </div>
-
-          <!-- Full-width image -->
-          <figure class="project-figure fade-up">
-            <img src="assets/projects/poster.jpg" width="1553" height="2400" loading="lazy" alt="And that is not all: typographic poster with layered browser warning windows, halftone dots and figures" />
+        <!-- ===== COVERS ===== -->
+        <div class="project-pair fade-up">
+          <figure class="project-figure">
+            <img src="assets/projects/deep-breakfast/db-01-cover.jpg" width="1398" height="1800" loading="eager" alt="Deep Breakfast art book cover: the fluid wordmark running down a blue-to-white gradient" />
           </figure>
+          <figure class="project-figure">
+            <img src="assets/projects/deep-breakfast/db-02-back-cover.jpg" width="1398" height="1800" loading="eager" alt="Art book back cover: a blue gradient edge with soft white rings" />
+          </figure>
+        </div>
+
+        <!-- ===== ART BOOK ===== -->
+        <figure class="project-figure fade-up">
+          <img src="assets/projects/deep-breakfast/db-11-spread-01.jpg" width="1800" height="1375" loading="lazy" alt="Open art book, spread I, Celestial Soda Pop: a pink and blue burst over a runway lined with green markers" />
+        </figure>
+        <figure class="project-figure fade-up">
+          <img src="assets/projects/deep-breakfast/db-12-spread-02.jpg" width="1800" height="1375" loading="lazy" alt="Open art book, spread II, The Oh of Pleasure: three oval windows onto a sunset sea, ringed by soft orbs of light" />
+        </figure>
+        <figure class="project-figure fade-up">
+          <img src="assets/projects/deep-breakfast/db-13-spread-03.jpg" width="1800" height="1375" loading="lazy" alt="Open art book, spread III, Falling in the Garden: a band of clouds scattered with dot and ring patterns" />
+        </figure>
+        <figure class="project-figure fade-up">
+          <img src="assets/projects/deep-breakfast/db-14-spread-04.jpg" width="1800" height="1375" loading="lazy" alt="Open art book, spread IV, Your Feeling Shoulders: a blurred burst of orange, violet and blue light over a curved horizon" />
+        </figure>
+        <figure class="project-figure fade-up">
+          <img src="assets/projects/deep-breakfast/db-15-spread-05.jpg" width="1800" height="1375" loading="lazy" alt="Open art book, spread V, Rhythm in the Pews: pink dots and blue network lines on a yellow-to-blue gradient" />
+        </figure>
+        <figure class="project-figure fade-up">
+          <img src="assets/projects/deep-breakfast/db-16-spread-06.jpg" width="1800" height="1375" loading="lazy" alt="Open art book, spread VI, Kathleen&#x27;s Song: pale dots fading into a dusky blue nebula with glowing orbs" />
+        </figure>
+        <figure class="project-figure fade-up">
+          <img src="assets/projects/deep-breakfast/db-17-spread-07.jpg" width="1800" height="1375" loading="lazy" alt="Open art book, spread VII, Pastorale: soft stars and a pink arc on deep blue" />
+        </figure>
+        <figure class="project-figure fade-up">
+          <img src="assets/projects/deep-breakfast/db-18-spread-08.jpg" width="1800" height="1375" loading="lazy" alt="Open art book, spread VIII, Tiny Geometries: columns of blue halftone dots over a hidden island shape" />
+        </figure>
+
+        <!-- ===== CD PACKAGE ===== -->
+        <!-- One collage on black: CD front, open case, CD back, Good Morning sticker. -->
+        <figure class="project-figure fade-up">
+          <img src="assets/projects/deep-breakfast/db-20-cd-collage.jpg" width="2000" height="1544" loading="lazy" alt="CD package laid out on black: the CD front in its jewel case, the open case with liner copy and disc, the CD back, and the Good Morning sticker" />
+        </figure>
+
         <!-- ✏️ Copyright line -->
         <p class="project-copyright mono">© 2026 Stephy Pak</p>
       </section>
